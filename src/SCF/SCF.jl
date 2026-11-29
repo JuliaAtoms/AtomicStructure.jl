@@ -17,8 +17,8 @@ using UnicodeFun
 using Format
 using Crayons
 
-using Compat
 
+include("table_formats.jl")
 include("quantum_systems.jl")
 include("krylov_wrapper.jl")
 include("fock.jl")

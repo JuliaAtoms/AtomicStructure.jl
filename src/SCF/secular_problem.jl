@@ -20,7 +20,7 @@ function solve_secular_problem!(H::M, c::C, fock::F, update_mixing_coefficients;
 
         # This could be more efficient if we could use c as the initial
         # guess for the Arnoldi procedure.
-        schur,history = partialschur(H, nev=1, tol=tol, which=SR())
+        schur,history = partialschur(H, nev=1, tol=tol, which=:SR)
         copyto!(c, schur.Q[:,1])
     end
 

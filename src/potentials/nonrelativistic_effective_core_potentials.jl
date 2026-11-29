@@ -63,8 +63,10 @@ function Base.show(io::IO, ::MIME"text/plain", pp::EffectiveCorePotential)
                           repeat([""], 1, 5))]
         headers = vcat(headers, ["ℓ′", "k", "n", "β", "B"])
     end
-    pretty_table(io, data, header=headers,
-                 vlines=(ℓmax′ > 0 ? [5] : []), hlines=vcat(1, 1 .+ cumsum(length.(pp.Vℓ))))
+    hl = cumsum(length.(pp.Vℓ))
+    pretty_table(io, data, column_labels=headers,
+                 table_format=table_format(data_rows=hl, data_columns=(ℓmax′ > 0 ? [5] : :none),
+                                           bottom=size(data,1) ∈ hl))
 end
 
 #=

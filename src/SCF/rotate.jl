@@ -1,6 +1,3 @@
-using Roots
-using PrettyTables
-
 fock_matrix_element(f, S, u, v, tmp) = dot(u, S, mul!(tmp, f, v))
 
 krylov_wrapper(kw::KrylovWrapper) = kw
@@ -33,8 +30,8 @@ function analyze_symmetry_orbitals(fock, P::AbstractVecOrMat{T},
         end
     end
     if verbosity > 0
-        pretty_table(hcat(labels, data), header=["i – j", "⟨i|j⟩", "⟨i|𝔣|j⟩", "⟨j|𝔣|i⟩"],
-                     hlines=[1], vlines=[1])
+        pretty_table(hcat(labels, data), column_labels=["i – j", "⟨i|j⟩", "⟨i|𝔣|j⟩", "⟨j|𝔣|i⟩"],
+                     table_format=table_format(data_columns=[1]))
     end
 
     should_rotate

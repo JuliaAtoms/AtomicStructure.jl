@@ -187,7 +187,7 @@ function diagonalize_one_body(H::RadialOperator, R, nev::Int;
     Hm = matrix(H)
     verbosity > 2 && println(io, "Diagonalizing via $(method)")
     if method == :arnoldi || method == :arnoldi_shift_invert
-        A,target = method == :arnoldi ? (LinearOperator(Hm, R),SR()) : (ShiftAndInvert(Hm, R, σ),LR())
+        A,target = method == :arnoldi ? (LinearOperator(Hm, R),:SR) : (ShiftAndInvert(Hm, R, σ),:LR)
 
         schur,history = partialschur(A, nev=nev, tol=tol, which=target)
         verbosity > 3 && println(io, history)

@@ -98,8 +98,8 @@ function Base.show(io::IO, ::MIME"text/plain", pp::RelativisticEffectiveCorePote
 
     headers = ["ℓ", "j", "k", "n", "B", "β"]
 
-    pretty_table(io, data, header=headers,
-                 vlines=[], hlines=vcat(1, 1 .+ vl))
+    pretty_table(io, data, column_labels=headers,
+                 table_format=table_format(data_rows=vl, bottom=size(data,1) ∈ vl))
 end
 
 function (pp::RelativisticEffectiveCorePotential{T})(orb::RelativisticOrbital, r::AbstractVector{T}) where T

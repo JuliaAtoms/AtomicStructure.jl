@@ -29,7 +29,7 @@ function solve_orbital_equation!(Pj, okw, method, tol;
         # It would be preferrable if the Arnoldi state could
         # be preserved between iterations, pending
         # https://github.com/haampie/ArnoldiMethod.jl/issues/91
-        schur,history = partialschur(okw, nev=1, tol=tol, which=SR())
+        schur,history = partialschur(okw, nev=1, tol=tol, which=:SR)
         verbosity > 2 && println(io,"Orbital improvement: ", history)
 
         view(schur.Q, :, 1)

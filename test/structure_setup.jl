@@ -108,7 +108,7 @@ end
             end
 
             ref = [r"Atom\{Float64\}",
-                   Regex("R = Staggered finite differences basis \\{Float64\\} on 0.0..$(rₘₐₓ).[0-9]+ with 1201 points spaced by ρ = 0.25"),
+                   Regex("R = Staggered finite differences basis \\{Float64\\} on 0.0 ?\\.\\. ?$(rₘₐₓ).[0-9]+ with 1201 points spaced by ρ = 0.25"),
                    string(nucleus)*r", 1 e⁻ ⇒ Q = 0",
                    r"  Total energy       -[0-9]+.[0-9]+ mEₕ",
                    r"  Kinetic energy     \+[0-9]+.[0-9]+ mEₕ",

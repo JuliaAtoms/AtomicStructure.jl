@@ -99,10 +99,10 @@ function hydrogenic!(atom::Atom{T,B,O,TC,C,P}; verbosity=0, find_lowest::Bool=fa
                     iioo = IOContext(io, :color=>true)
                     pretty_table(iioo,
                                  hcat(λᴴ,λᴴₐ,λᴴ-λᴴₐ),
-                                 header=["Hydrogenic energies [Ha]", "Analytic energies [Ha]", "Δ [Ha]"],
-                                 vlines=[],hlines=[1],
-                                 formatters=((v,i,j)->j∈1:2 ? pyfmt(eng_fmt,v) : v,
-                                             (v,i,j)->j==3 ? pyfmt(Δeng_fmt,v) : v))
+                                 column_labels=["Hydrogenic energies [Ha]", "Analytic energies [Ha]", "Δ [Ha]"],
+                                 table_format=table_format(),
+                                 formatters=[(v,i,j)->j∈1:2 ? pyfmt(eng_fmt,v) : v,
+                                             (v,i,j)->j==3 ? pyfmt(Δeng_fmt,v) : v])
                 end
             end
         end
@@ -121,18 +121,18 @@ function hydrogenic!(atom::Atom{T,B,O,TC,C,P}; verbosity=0, find_lowest::Bool=fa
                 iioo = IOContext(io, :color=>true)
                 pretty_table(iioo,
                              hcat(atom.orbitals, norms[:,1], 1 .- norms[:,2]),
-                             header=["Orbital", "Initial n", "1-n"],
-                             vlines=[1], hlines=[1],
-                             formatters = ft_printf("%1.3e", 3))
+                             column_labels=["Orbital", "Initial n", "1-n"],
+                             table_format=table_format(data_columns=[1]),
+                             formatters=[fmt__printf("%1.3e", [3])])
 
                 if verbosity > 3
                     println(io)
                     norms = norm.(Ref(atom), eachindex(atom.configurations))
                     pretty_table(iioo,
                                  hcat(atom.configurations, norms, norms .- 1),
-                                 header=["Cfg", "Norm", "Norm-1"],
-                                 vlines=[1], hlines=[1],
-                                 formatters = ft_printf("%1.3e", 3))
+                                 column_labels=["Cfg", "Norm", "Norm-1"],
+                                 table_format=table_format(data_columns=[1]),
+                                 formatters=[fmt__printf("%1.3e", [3])])
                 end
             end
         end
