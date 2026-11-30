@@ -13,7 +13,7 @@ using LineSearches
 using PrettyTables
 using Unitful
 using UnitfulAtomic
-using Formatting
+using Format
 
 using CompactBases
 
@@ -73,4 +73,5 @@ end
     include("calculation_accuracy.jl")
     include("spin_orbit.jl")
     include("projectors.jl")
+    include("orbital_hamiltonian.jl")
 end

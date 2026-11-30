@@ -34,6 +34,7 @@ function optimize!(fun!::Function, fock::Fock, ::Type{Optimizer}=BFGS;
         verbosity, opt_iters, g_tol, 0, num_printouts,
         tol_header="|g|")
 
+    # As of Optim 2, the callback receives the state of the optimizer.
     trace_callback = opt_state -> begin
         # TODO: Think about moving secular problem to optimization.
         solve_secular_problem!(H, c, fock, update_mixing_coefficients)
@@ -41,9 +42,10 @@ function optimize!(fun!::Function, fock::Fock, ::Type{Optimizer}=BFGS;
         fun!(P, c)
 
         if !isnothing(trace)
-            tolerance.current = opt_state.g_norm
+            # Infinity norm of the (projected) gradient
+            tolerance.current = Optim.g_residual(opt_state)
 
-            Etot = opt_state.value
+            Etot = opt_state.f_x
             energy_matrix!(T, fock, :kinetic_energy)
             ET = c'T*c
             EV = Etot-ET
@@ -59,8 +61,8 @@ function optimize!(fun!::Function, fock::Fock, ::Type{Optimizer}=BFGS;
     end
 
     options = Optim.Options(iterations=opt_iters,
-                            f_tol=f_tol,
-                            g_tol=g_tol,
+                            f_reltol=f_tol,
+                            g_abstol=g_tol,
                             allow_f_increases=true,
                             callback=trace_callback)
 
@@ -83,7 +85,7 @@ function optimize!(fun!::Function, fock::Fock, ::Type{Optimizer}=BFGS;
     o = optimize(f, (w,v) -> jac!(w,v,f), copy(P),
                  optimizer, options)
     verbosity > 1 && display(o)
-    copyto!(P, o.minimizer)
+    copyto!(P, Optim.minimizer(o))
 
     rayleigh_ritz!(P, fock, kws; verbosity=verbosity)
 

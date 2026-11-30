@@ -20,8 +20,6 @@ Base.filter(fun::Function, H::OrbitalHamiltonian)
 Base.copyto!(dest::M, hamiltonian::OrbitalHamiltonian) where {T,M<:AbstractMatrix{T}}
 Base.:(+)(h::OrbitalHamiltonian{O,T,B,OV,Proj}, λ::UniformScaling) where {O,T,B,OV,Proj}
 Base.:(-)(h::OrbitalHamiltonian, λ::UniformScaling)
-SCF.KrylovWrapper
-LinearAlgebra.mul!(y::V₁, A::KrylovWrapper{T,Hamiltonian}, x::V₂) where {V₁,V₂,T,B,Hamiltonian<:OrbitalHamiltonian}
 ```
 
 ## Orbital integrals and terms
@@ -29,13 +27,14 @@ LinearAlgebra.mul!(y::V₁, A::KrylovWrapper{T,Hamiltonian}, x::V₂) where {V�
 ```@docs
 OrbitalIntegral
 OrbitalOverlapIntegral
+AtomicStructure.OperatorMatrixElement
 SCF.update!(oo::OrbitalOverlapIntegral; kwargs...)
 HFPotential
 DirectPotential
 SCF.update!(p::DirectPotential{O,T,B,OV,RO,P}; kwargs...) where {O,T,B,OV,RO,P}
-LazyArrays.materialize!(ma::MulAdd{<:Any, <:Any, <:Any, T, <:DirectPotential, Source, Dest}) where {T,Source,Dest}
+LazyArrays.materialize!(ma::MulAdd{<:Any, <:Any, <:Any, <:Any, <:DirectPotential, <:Any, <:Any})
 ExchangePotential
-LazyArrays.materialize!(ma::MulAdd{<:Any, <:Any, <:Any, T, <:ExchangePotential, Source, Dest}) where {T,Source,Dest}
+LazyArrays.materialize!(ma::MulAdd{<:Any, <:Any, <:Any, <:Any, <:ExchangePotential, <:Any, <:Any})
 SourceTerm
 ShiftTerm
 ```

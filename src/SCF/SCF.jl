@@ -14,11 +14,11 @@ using SolverTraces
 import SolverTraces: base_exp
 
 using UnicodeFun
-using Formatting
+using Format
 using Crayons
 
-using Compat
 
+include("table_formats.jl")
 include("quantum_systems.jl")
 include("krylov_wrapper.jl")
 include("fock.jl")

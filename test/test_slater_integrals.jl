@@ -24,11 +24,11 @@ function test_hydrogenic_slater_integrals(fun::Function, fock::Fock, do_test::Bo
     end
     
     println("Orbital energies pre-optimization:")
-    pass = Highlighter((data,i,j) -> j == 8 && data[i,j], bold = true, foreground = :green)
-    fail = Highlighter((data,i,j) -> j == 8 && !data[i,j], bold = true, foreground = :red)
-    pretty_table(vcat(data...), header=["Orbital", "Term", "Expected", "Expected", "Actual", "Error", "Relative error", "Pass"],
-                 highlighters=(pass,fail),
-                 vlines=[1], hlines=[1])
+    pass = TextHighlighter((data,i,j) -> j == 8 && data[i,j], bold = true, foreground = :green)
+    fail = TextHighlighter((data,i,j) -> j == 8 && !data[i,j], bold = true, foreground = :red)
+    pretty_table(vcat(data...), column_labels=["Orbital", "Term", "Expected", "Expected", "Actual", "Error", "Relative error", "Pass"],
+                 highlighters=[pass,fail],
+                 table_format=AtomicStructure.table_format(data_columns=[1]))
     do_test || return
     for test in tests
         @eval @test $test

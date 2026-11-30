@@ -1,6 +1,5 @@
 module AtomicStructure
 
-using Compat
 
 using AtomicLevels
 import AtomicLevels: AbstractOrbital, spectroscopic_label
@@ -35,7 +34,7 @@ using ArnoldiMethod
 include("SCF/SCF.jl")
 using .SCF
 import .SCF: norm_rot!, update!, KrylovWrapper, print_block,
-    energy_matrix!, energy
+    energy_matrix!, energy, table_format, borderless_table_format
 
 using CoulombIntegrals
 import CoulombIntegrals: locs
@@ -44,7 +43,7 @@ using Unitful
 using UnitfulAtomic
 
 using PrettyTables
-using Formatting
+using Format
 using UnicodeFun
 import ProgressMeter
 import ProgressMeter: Progress

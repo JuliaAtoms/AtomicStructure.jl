@@ -19,7 +19,7 @@ function RelativisticEffectiveCorePotential(p::EffectiveCorePotential{T,true}; t
 
     push!(V₋, p.Vℓ[1])
 
-    Vℓ = p.Vℓ[2:findlast(!iszero, p.Vℓ)]
+    Vℓ = p.Vℓ[2:something(findlast(!iszero, p.Vℓ), length(p.Vℓ)-1)]
     Vℓ′ = p.Vℓ′[1:end]
 
     length(Vℓ) == length(Vℓ′) && length.(Vℓ) == length.(Vℓ′) || throw(ArgumentError("Cannot join expansion of different lengths"))
@@ -98,8 +98,8 @@ function Base.show(io::IO, ::MIME"text/plain", pp::RelativisticEffectiveCorePote
 
     headers = ["ℓ", "j", "k", "n", "B", "β"]
 
-    pretty_table(io, data, header=headers,
-                 vlines=[], hlines=vcat(1, 1 .+ vl))
+    pretty_table(io, data, column_labels=headers,
+                 table_format=table_format(data_rows=vl, bottom=size(data,1) ∈ vl))
 end
 
 function (pp::RelativisticEffectiveCorePotential{T})(orb::RelativisticOrbital, r::AbstractVector{T}) where T

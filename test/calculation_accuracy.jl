@@ -100,13 +100,13 @@ function energy_errors(fock, exact_energies, Δ, δ)
 
 
     pretty_table([labels exact_energies energies errors 27.211energies 27.211errors errors./abs.(exact_energies)],
-                 header=["", "HF limit", "Energy", "Δ", "Energy", "Δ", "Δrel"],
-                 formatters=((v,i,j) -> j ∈ 2:4 ? si_round(v*u"hartree") : v,
+                 column_labels=["", "HF limit", "Energy", "Δ", "Energy", "Δ", "Δrel"],
+                 formatters=[(v,i,j) -> j ∈ 2:4 ? si_round(v*u"hartree") : v,
                              (v,i,j) -> j ∈ 5:6 ? si_round(v*u"eV") : v,
-                             (v,i,j) -> j == 7 ? si_round(100v*u"percent") : v),
-                 highlighters=(Highlighter((v,i,j) -> abs(v[i,7])>0.2, foreground=:red, bold=true),
-                               Highlighter((v,i,j) -> abs(v[i,7])>0.01, foreground=:yellow, bold=true),),
-                 vlines=[1,4], hlines=[1])
+                             (v,i,j) -> j == 7 ? si_round(100v*u"percent") : v],
+                 highlighters=[TextHighlighter((v,i,j) -> abs(v[i,7])>0.2, foreground=:red, bold=true),
+                               TextHighlighter((v,i,j) -> abs(v[i,7])>0.01, foreground=:yellow, bold=true)],
+                 table_format=AtomicStructure.table_format(data_columns=[1,4]))
 
     @test abs(errors[1]) < Δ
     @test all(abs.(errors[2:end]) .< δ)

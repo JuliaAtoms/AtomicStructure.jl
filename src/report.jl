@@ -72,8 +72,8 @@ function report(io::IO, fock::Fock{<:Atom{T}};
     pretty_table(io, hcat(["Total energy", "Kinetic energy", "Potential energy", "Virial ratio"],
                           vcat(si_round.((Eₜₒₜ, Eₖᵢₙ, Eₚₒₜ), fspec="15.10f")..., format_number("15.10f", VT)),
                           total_energy_errors),
-                 show_header=false,
-                 alignment=:l,tf=tf_borderless)
+                 show_column_labels=false,
+                 alignment=:l, table_format=borderless_table_format)
 
     g = degeneracy.(atom.orbitals)
     ϵ = zeros(T, length(g), length(orbital_energies))
@@ -96,8 +96,8 @@ function report(io::IO, fock::Fock{<:Atom{T}};
                                        orbital_energies)
 
     pretty_table(io, [atom.orbitals ϵ rms],
-                 header=vcat("Orbital", orbital_energy_headers, ["⟨r"*(k≠1 ? to_superscript(k) : "")*"⟩" for k in powers]),
-                 tf=tf_borderless)
+                 column_labels=vcat("Orbital", orbital_energy_headers, ["⟨r"*(k≠1 ? to_superscript(k) : "")*"⟩" for k in powers]),
+                 table_format=borderless_table_format)
 end
 
 report(fock::Fock; kwargs...) = report(stdout, fock; kwargs...)
