@@ -224,7 +224,7 @@ LinearAlgebra.mul!(y::AbstractVecOrMat, p::DirectPotential, x::AbstractVecOrMat,
                        mul!(y, p.V̂, x, α, β)
 
 """
-    materialize!(ma::MulAdd{<:Any, <:Any, <:Any, T, <:DirectPotential, Source, Dest})
+    materialize!(ma::MulAdd{<:Any, <:Any, <:Any, T, <:DirectPotential})
 
 Materialize the lazy multiplication–addition of the type `y ←
 α*V̂*x + β*y` where `V̂` is a [`DirectPotential`](@ref) (with a
@@ -269,7 +269,7 @@ function LinearAlgebra.mul!(y::AbstractVecOrMat, p::ExchangePotential, x::Abstra
 end
 
 """
-    materialize!(ma::MulAdd{<:Any, <:Any, <:Any, T, <:ExchangePotential, Source, Dest})
+    materialize!(ma::MulAdd{<:Any, <:Any, <:Any, T, <:ExchangePotential})
 
 Materialize the lazy multiplication–addition of the type `y ← α*V̂*x +
 β*y` where `V̂` is a [`ExchangePotential`](@ref) (by solving the

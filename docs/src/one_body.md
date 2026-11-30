@@ -32,6 +32,7 @@ KineticEnergyHamiltonian
 PotentialEnergyHamiltonian
 AtomicOneBodyHamiltonian
 LazyArrays.materialize!(ma::MulAdd{<:Any, <:Any, <:Any, T, <:AtomicOneBodyHamiltonian, Source, Dest}) where {T,Source,Dest}
+AtomicStructure.mⱼ
 ```
 
 ## Diagonalization of one-body Hamiltonians

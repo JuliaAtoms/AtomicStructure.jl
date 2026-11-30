@@ -21,7 +21,8 @@ makedocs(
             "Hydrogenic initialization" => "hydrogenic.md",
             "Orbital equations" => "orbital_equations.md",
             "Equation systems" => "equation_systems.md",
-            "Observables" => "observables.md"
+            "Observables" => "observables.md",
+            "SCF" => "scf.md"
         ]
     ],
     format = Documenter.HTML(
